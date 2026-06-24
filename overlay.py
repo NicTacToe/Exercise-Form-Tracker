@@ -37,7 +37,7 @@ def draw_overlay(
 
     cv2.putText(
         frame,
-        f"Reps: {state.rep_count}",
+        f"Exercise: {state.current_exercise.upper()}",
         (20, 80),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.8,
@@ -45,11 +45,11 @@ def draw_overlay(
         2
     )
 
-    if analysis is not None:
+    if state.current_exercise == "pushup":
 
         cv2.putText(
             frame,
-            f"Angle: {int(analysis['angle'])}",
+            f"Reps: {state.rep_count}",
             (20, 115),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.8,
@@ -57,50 +57,102 @@ def draw_overlay(
             2
         )
 
-        cv2.putText(
-            frame,
-            f"Back: {'GOOD' if analysis['back_good'] else 'BAD'}",
-            (20, 150),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 255, 0) if analysis["back_good"] else (0, 0, 255),
-            2
+        if analysis is not None:
+
+            cv2.putText(
+                frame,
+                f"Angle: {int(analysis['angle'])}",
+                (20, 150),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.8,
+                (255, 255, 255),
+                2
+            )
+
+            cv2.putText(
+                frame,
+                f"Back: {'GOOD' if analysis['back_good'] else 'BAD'}",
+                (20, 185),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 255, 0) if analysis["back_good"] else (0, 0, 255),
+                2
+            )
+
+            cv2.putText(
+                frame,
+                f"Head: {'GOOD' if analysis['head_good'] else 'BAD'}",
+                (20, 220),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 255, 0) if analysis["head_good"] else (0, 0, 255),
+                2
+            )
+
+            cv2.putText(
+                frame,
+                f"Hips: {'GOOD' if analysis['hip_good'] else 'BAD'}",
+                (20, 255),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 255, 0) if analysis["hip_good"] else (0, 0, 255),
+                2
+            )
+
+            cv2.putText(
+                frame,
+                f"Elbows: {'GOOD' if analysis['elbow_good'] else 'BAD'}",
+                (20, 290),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 255, 0) if analysis["elbow_good"] else (0, 0, 255),
+                2
+            )
+
+    elif state.current_exercise == "plank":
+
+        duration = (
+            analysis["duration"]
+            if analysis is not None
+            else state.plank_duration
         )
 
         cv2.putText(
             frame,
-            f"Head: {'GOOD' if analysis['head_good'] else 'BAD'}",
-            (20, 185),
+            f"Duration: {duration:.1f}s",
+            (20, 115),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 255, 0) if analysis["head_good"] else (0, 0, 255),
+            0.8,
+            (255, 255, 255),
             2
         )
 
-        cv2.putText(
-            frame,
-            f"Hips: {'GOOD' if analysis['hip_good'] else 'BAD'}",
-            (20, 220),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 255, 0) if analysis["hip_good"] else (0, 0, 255),
-            2
-        )
+        if analysis is not None:
 
-        cv2.putText(
-            frame,
-            f"Elbows: {'GOOD' if analysis['elbow_good'] else 'BAD'}",
-            (20, 255),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 255, 0) if analysis["elbow_good"] else (0, 0, 255),
-            2
-        )
+            cv2.putText(
+                frame,
+                f"Back: {'GOOD' if analysis['back_good'] else 'BAD'}",
+                (20, 150),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 255, 0) if analysis["back_good"] else (0, 0, 255),
+                2
+            )
+
+            cv2.putText(
+                frame,
+                f"Head: {'GOOD' if analysis['head_good'] else 'BAD'}",
+                (20, 185),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 255, 0) if analysis["head_good"] else (0, 0, 255),
+                2
+            )
 
     cv2.putText(
         frame,
         f"Feedback: {feedback_message}",
-        (20, 300),
+        (20, 335),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.7,
         (255, 255, 255),

@@ -10,6 +10,11 @@ class PushupState:
         self.tracking_active = False
         self.gesture_cooldown = 0
 
+        self.plank_active = False
+        self.plank_start_time = None
+        self.plank_duration = 0
+        self.plank_bad_form_start_time = None
+
         self.reset_flags()
 
     def reset_flags(self):
@@ -25,3 +30,9 @@ class PushupState:
         self.rep_head_good = True
         self.rep_hip_good = True
         self.rep_elbow_good = True
+
+    def reset_plank(self):
+        self.plank_active = False
+        self.plank_start_time = None
+        self.plank_duration = 0
+        self.plank_bad_form_start_time = None

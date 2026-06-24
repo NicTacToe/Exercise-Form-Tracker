@@ -28,6 +28,9 @@ class Camera:
         cv2.imshow(window_name, frame)
 
     @staticmethod
-    def should_quit():
-        key = cv2.waitKey(1) & 0xFF
+    def get_key():
+        return cv2.waitKey(1) & 0xFF
+
+    @staticmethod
+    def should_quit(key):
         return key == ord("q")

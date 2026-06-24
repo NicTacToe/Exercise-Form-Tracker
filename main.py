@@ -16,7 +16,10 @@ def main():
     camera = Camera()
     tracker = PoseTracker()
 
-    analyzer = PushupAnalyzer()
+    analyzers = {
+        "pushup": PushupAnalyzer(),
+        "plank": PlankAnalyzer()
+    }
     feedback = FeedbackManager()
 
     state = PushupState()
@@ -59,6 +62,7 @@ def main():
                     ):
                         state.tracking_active = True
                         state.gesture_cooldown = GESTURE_COOLDOWN
+                        state.reset_plank()
 
                         feedback.reset()
 
@@ -71,11 +75,14 @@ def main():
                     ):
                         state.tracking_active = False
                         state.gesture_cooldown = GESTURE_COOLDOWN
+                        state.reset_plank()
 
                         print("Tracking Stopped")
 
                 # Run analysis only when tracking
                 if state.tracking_active:
+
+                    analyzer = analyzers[state.current_exercise]
 
                     analysis = analyzer.analyze(
                         landmarks,
@@ -100,7 +107,20 @@ def main():
 
             camera.show(frame)
 
-            if camera.should_quit():
+            key = camera.get_key()
+
+            if key in (ord("p"), ord("P")):
+                state.current_exercise = "pushup"
+                state.reset_plank()
+                feedback.reset(f"Switched to {state.current_exercise}")
+
+            elif key in (ord("l"), ord("L")):
+                state.current_exercise = "plank"
+                state.reset_rep_flags()
+                state.reset_plank()
+                feedback.reset(f"Switched to {state.current_exercise}")
+
+            if camera.should_quit(key):
                 break
 
     finally:

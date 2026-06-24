@@ -43,7 +43,11 @@ class FeedbackManager:
                 "Straighten your back"
             )
 
-        elif not analysis["hip_good"]:
+        elif (
+            "hip_good" in analysis
+            and
+            not analysis["hip_good"]
+        ):
             self.add(
                 "Raise your hips"
             )
@@ -53,7 +57,11 @@ class FeedbackManager:
                 "Keep head neutral"
             )
 
-        elif not analysis["elbow_good"]:
+        elif (
+            "elbow_good" in analysis
+            and
+            not analysis["elbow_good"]
+        ):
             self.add(
                 "Keep elbows tucked"
             )
@@ -65,10 +73,8 @@ class FeedbackManager:
 
         self.update()
 
-    def reset(self):
+    def reset(self, message="Tracking Started"):
 
         self.history.clear()
 
-        self.current = (
-            "Tracking Started"
-        )
+        self.current = message

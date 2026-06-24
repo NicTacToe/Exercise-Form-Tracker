@@ -6,7 +6,8 @@ from form_check import (
 )
 
 from config import (
-    BACK_DEVIATION_THRESHOLD
+    BACK_DEVIATION_THRESHOLD,
+    PLANK_BAD_FORM_RESET_SECONDS
 )
 
 
@@ -52,21 +53,49 @@ class PlankAnalyzer:
             head_good
         )
 
+        now = time.time()
+
         if plank_good:
 
             if not state.plank_active:
                 state.plank_active = True
-                state.plank_start_time = time.time()
+                state.plank_start_time = (
+                    now
+                    - state.plank_duration
+                )
+
+            state.plank_bad_form_start_time = None
 
             state.plank_duration = (
-                time.time()
+                now
                 - state.plank_start_time
             )
 
         else:
 
+            if (
+                state.plank_active
+                and
+                state.plank_start_time is not None
+            ):
+                state.plank_duration = (
+                    now
+                    - state.plank_start_time
+                )
+
             state.plank_active = False
             state.plank_start_time = None
+
+            if state.plank_bad_form_start_time is None:
+                state.plank_bad_form_start_time = now
+
+            elif (
+                now
+                - state.plank_bad_form_start_time
+                >= PLANK_BAD_FORM_RESET_SECONDS
+            ):
+                state.plank_duration = 0
+                state.plank_bad_form_start_time = now
 
         return {
             "exercise": "plank",
